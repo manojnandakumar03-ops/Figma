@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREEN EVENT - Bookings Open</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 100%;
+      background-color: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Left Text Content */
+    .content-section {
+      padding: 50px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: #e6f4ea;
+      color: #1e7e34;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    h1 {
+      color: #1a2e22;
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    p {
+      color: #4a5568;
+      font-size: 16px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .highlight-brand {
+      color: #1e7e34;
+      font-weight: 700;
+    }
+
+    h2 {
+      color: #1e7e34;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: #1e7e34;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      width: fit-content;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: #155d27;
+      transform: translateY(-2px);
+    }
+
+    /* Right Image Collage */
+    .gallery-section {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+      background-color: #111111;
+      padding: 8px;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gallery-section img {
+      width: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-section img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Proportional Heights matching your layout */
+    .img-stage-blue { height: 280px; }
+    .img-tent-pink  { height: 260px; }
+    .img-concert-gold { height: 180px; }
+    .img-drapes-aisle { height: 240px; }
+    .img-outdoor-lawn { height: 120px; }
+
+    /* Responsive Mobile View */
+    @media (max-width: 850px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .content-section {
+        padding: 35px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Column: Booking Text -->
+    <div class="content-section">
+      <span class="brand-badge">GREEN EVENT</span>
+      <h1>Turn your dream event into reality!</h1>
+      <p>
+        Whether it’s an intimate celebration, a grand wedding, or a corporate launch, 
+        <span class="highlight-brand">GREEN EVENT</span> brings your vision to life with 
+        seamless planning and stunning decor.
+      </p>
+
+      <h2>Bookings are officially open!</h2>
+      <p>
+        Don't miss out on securing your preferred date. Contact our team or click below 
+        to lock in your consultation today!
+      </p>
+
+      <a href="#book" class="cta-btn">Book Your Consultation</a>
+    </div>
+
+    <!-- Right Column: 5-Photo Event Collage -->
+    <div class="gallery-section">
+      <div class="col-left">
+        <img class="img-stage-blue" src="https://unsplash.com" alt="Concert Stage Lights">
+        <img class="img-tent-pink" src="https://unsplash.com" alt="Wedding Reception Decor">
+      </div>
+
+      <div class="col-right">
+        <img class="img-concert-gold" src="https://unsplash.com" alt="Live Event Crowd">
+        <img class="img-drapes-aisle" src="https://unsplash.com" alt="Floral Aisle and Drapes">
+        <img class="img-outdoor-lawn" src="https://unsplash.com" alt="Outdoor Garden Setup">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

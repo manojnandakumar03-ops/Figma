@@ -1,0 +1,17 @@
+{% extends "registrations/base.html" %}
+{% block title %}Registration confirmed | Eventora{% endblock %}
+{% block content %}
+<section class="success-wrap">
+    <div class="success-icon">✓</div>
+    <div class="eyebrow">REGISTRATION COMPLETE</div>
+    <h1>You're on the list,<br><span>{{ registration.full_name }}.</span></h1>
+    <p>Your registration for <strong>{{ registration.event.title }}</strong> has been received.</p>
+    <div class="ticket">
+        <div><small>EVENT</small><strong>{{ registration.event.title }}</strong></div>
+        <div><small>DATE & TIME</small><strong>{{ registration.event.date|date:"d M Y" }} · {{ registration.event.time|time:"g:i A" }}</strong></div>
+        <div><small>VENUE</small><strong>{{ registration.event.venue }}</strong></div>
+        <div><small>REGISTERED EMAIL</small><strong>{{ registration.email }}</strong></div>
+    </div>
+    <a class="button" href="{% url 'home' %}">Explore more events →</a>
+</section>
+{% endblock %}

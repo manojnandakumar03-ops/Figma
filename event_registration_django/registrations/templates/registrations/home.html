@@ -1,0 +1,35 @@
+{% extends "registrations/base.html" %}
+{% block title %}Explore Events | Eventora{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="eyebrow">MAKE EVERY MOMENT COUNT</div>
+    <h1>Find your next<br><span>great experience.</span></h1>
+    <p>Discover events, meet new people, and reserve your place in just a few clicks.</p>
+    <a class="button" href="#events">Explore events <span>→</span></a>
+    <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+</section>
+<section class="events-section" id="events">
+    <div class="section-heading">
+        <div><div class="eyebrow">WHAT'S HAPPENING</div><h2>Upcoming events</h2></div>
+        <p>Choose an event and save your seat.</p>
+    </div>
+    {% if events %}
+    <div class="event-grid">
+        {% for event in events %}
+        <article class="event-card">
+            <div class="event-art"><span>EVENT</span><div class="art-circle"></div><strong>{{ event.date|date:"d" }}</strong><small>{{ event.date|date:"M Y" }}</small></div>
+            <div class="event-info">
+                <div class="event-meta">{{ event.date|date:"D, d M Y" }} · {{ event.time|time:"g:i A" }}</div>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.description|truncatewords:18 }}</p>
+                <div class="card-bottom"><span>📍 {{ event.venue }}</span><a href="{% url 'event_detail' event.id %}">Register →</a></div>
+                <div class="seats">{{ event.available_seats }} seats available</div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><h3>No events available yet</h3><p>Sign in to the admin page and add your first event.</p><a href="/admin/" class="button">Open admin</a></div>
+    {% endif %}
+</section>
+{% endblock %}
